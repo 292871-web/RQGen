@@ -1,0 +1,143 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1150" d:DesignHeight="720"
+        x:Class="RQGen.MainWindow"
+        Title="RQGen"
+        Background="{StaticResource AppBackgroundBrush}"
+        Foreground="{StaticResource TextBrushMain}"
+        >
+    
+        <Grid RowDefinitions="30,*">
+            <Border  DockPanel.Dock="Top">
+                <Grid Grid.Row="0">
+                    <Border  Background="Black" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,0,0,1">
+                        <Menu Background="{StaticResource AppBackgroundBrush}">
+                            <MenuItem Classes="Header" Header="File">
+                                <MenuItem Classes="Header" Header="New project" />
+                                <MenuItem Classes="Header" Header="Import project" />
+                            </MenuItem>
+                            <MenuItem Classes="Header" Header="Edit">
+                                <MenuItem Classes="Header" Header="Undo" />
+                                <MenuItem Classes="Header" Header="Redo" />
+                                <MenuItem Classes="Header" Header="Edit" />
+                                <MenuItem Classes="Header" Header="Find" />
+                                <MenuItem Classes="Header" Header="Replace" />
+                                <MenuItem Classes="Header" Header="Save" />
+                                <MenuItem Classes="Header" Header="Save All" />
+                            </MenuItem>
+                            <MenuItem Classes="Header" Header="Tools">
+                                <MenuItem Classes="Header" Header="RISC-V ISA Explorer" />
+                                    <MenuItem Classes="Header" Header="Simulation">
+                                        <MenuItem Classes="Header" Header="Verilator" />
+                                        <MenuItem Classes="Header" Header="GHDL" />
+                                        <MenuItem Classes="Header" Header="IVerilog" />
+                                    </MenuItem>
+                                <MenuItem Classes="Header" Header="Yosys - RTL Synthesis" />
+                                <MenuItem Classes="Header" Header="LibreLane - RTLtoGDSII" />
+                            </MenuItem>
+                            <MenuItem Classes="Header" Header="Help">
+                                <MenuItem Classes="Header" Header="Discord" />
+                                <MenuItem Classes="Header" Header="Documentation" />
+                                <MenuItem Classes="Header" Header="About Me" />
+                            </MenuItem>
+                        </Menu>
+                    </Border>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1" RowDefinitions="*,Auto" Grid.Column="0" ColumnDefinitions="Auto">
+                <ListBox Grid.Row="0" Width="220"
+                         HorizontalAlignment="Left"
+                         Background="{StaticResource PanelBackgroundBrush}"
+                         BorderBrush="{StaticResource SubtleBorderBrush}"
+                         BorderThickness="0,0,1,0">
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M4,2 H13 L19,8 V22 H4 Z M13,2 V8 H19"
+                                  Width="18" Height="18" Stretch="Uniform"
+                                  Stroke="{StaticResource TextBrushHelp}" StrokeThickness="1.7" />
+                            <TextBlock Grid.Column="1" Text="Files" VerticalAlignment="Center" />
+                        </Grid>
+                    </ListBoxItem>                              
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M10,3 A7,7 0 1,0 10,17 A7,7 0 1,0 10,3 M15,15 L21,21"
+                                  Width="18" Height="18" Stretch="Uniform"
+                                  Stroke="{StaticResource TextBrushHelp}" StrokeThickness="1.7" />
+                            <TextBlock Grid.Column="1" Text="Search" VerticalAlignment="Center" />
+                        </Grid>
+                    </ListBoxItem>
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M6,4 V20 M6,10 C6,7 9,6 12,6 H17 M6,12 C6,15 9,16 12,16 H17 M6,2 A2,2 0 1,0 6,6 A2,2 0 1,0 6,2 M17,1 A2,2 0 1,0 17,5 A2,2 0 1,0 17,1 M17,15 A2,2 0 1,0 17,19 A2,2 0 1,0 17,15"
+                                  Width="18" Height="18" Stretch="Uniform"
+                                  Stroke="{StaticResource TextBrushHelp}" StrokeThickness="1.7" />
+                            <TextBlock Grid.Column="1" Text="Source Control" VerticalAlignment="Center" />
+                        </Grid>
+                    </ListBoxItem>
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid  ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M4,5 H20 M4,12 H13 M4,19 H13 M16,12 L18,14 L22,9"
+                                  Width="18" Height="18" Stretch="Uniform"
+                                  Stroke="{StaticResource TextBrushHelp}" StrokeThickness="1.7" />
+                            <TextBlock Grid.Column="1" Text="Compile" VerticalAlignment="Center" />
+                        </Grid>
+                    </ListBoxItem>
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid  ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M6,3 L20,12 L6,21 Z"
+                                  Width="18" Height="18" Stretch="Uniform"
+                                  Fill="{StaticResource TextBrushHelp}" />
+                            <TextBlock Grid.Column="1" Text="Simulate" VerticalAlignment="Center" />
+                        </Grid>
+                    </ListBoxItem>
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid  ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M9,8 H15 V16 H9 Z
+                                        M7,10 H9 M7,12 H9 M7,14 H9
+                                        M15,10 H17 M15,12 H17 M15,14 H17
+                                        M11,6 V8 M13,6 V8 M11,16 V18 M13,16 V18
+                                        M3,6 H5 V10 H7
+                                        M3,18 H5 V14 H7
+                                        M17,10 H19 V6 H21
+                                        M17,14 H19 V18 H21
+                                        M2,5 A1,1 0 1,0 2,7 A1,1 0 1,0 2,5
+                                        M2,17 A1,1 0 1,0 2,19 A1,1 0 1,0 2,17
+                                        M22,5 A1,1 0 1,0 22,7 A1,1 0 1,0 22,5
+                                        M22,17 A1,1 0 1,0 22,19 A1,1 0 1,0 22,17"
+                                  Width="24" Height="24" Stretch="Uniform"
+                                  Fill="{StaticResource TextBrushHelp}" 
+                                  StrokeThickness="3"/>
+                            <TextBlock Grid.Column="1" Text="RQGen" VerticalAlignment="Center" >
+                                <Button Command="{Binding RQGen}"/>
+                            </TextBlock>
+                        </Grid>
+                    </ListBoxItem>
+                </ListBox>
+                <ListBox Grid.Row="0" VerticalAlignment="Bottom"
+                        Width="220"
+                         HorizontalAlignment="Left"
+                         Background="{StaticResource PanelBackgroundBrush}"
+                         BorderBrush="{StaticResource SubtleBorderBrush}"
+                         BorderThickness="0,0,1,0">
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid  ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                                  Width="18" Height="18" Stretch="Uniform"
+                                  Fill="{StaticResource TextBrushHelp}" />
+                            <TextBlock Grid.Column="1" Text="Project Settings" VerticalAlignment="Center" />
+                        </Grid>
+                    </ListBoxItem>
+                    <ListBoxItem Padding="12,10" Margin="4,2">
+                        <Grid  ColumnDefinitions="20,*" ColumnSpacing="10">
+                            <Path Data="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                                  Width="18" Height="18" Stretch="Uniform"
+                                  Fill="{StaticResource TextBrushHelp}" />
+                            <TextBlock Grid.Column="1" Text="Settings" VerticalAlignment="Center" />
+                        </Grid>
+                    </ListBoxItem>
+                </ListBox>
+            </Grid>
+        </Grid>
+</Window>

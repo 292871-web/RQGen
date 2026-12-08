@@ -1,0 +1,99 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Design.PreviewWith>
+        <Border Background="{StaticResource AppBackgroundBrush}" />
+        
+    </Design.PreviewWith>
+    <!-- Dotyczy Border z klasą card zawsze, gdy element pasuje do selektora. -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{StaticResource PanelBackgroundBrush}" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Margin" Value="8" />
+        <Setter Property="BorderBrush" Value="{StaticResource SubtleBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <!-- Dotyczy MenuItem z klasą Header, gdy element pasuje do selektora. -->
+    <Style Selector="MenuItem.Header">
+        <Setter Property="Foreground" Value="{StaticResource TextBrushMain}" />
+        <Setter Property="Background" Value="{StaticResource AppBackgroundBrush}" />
+        <Setter Property="Padding" Value="4,2" />
+        <Setter Property="Margin" Value="10,6" />
+        <Setter Property="CornerRadius" Value="6" />
+    </Style>
+   
+    
+    <!-- Dotyczy Button z klasą primary w stanie domyślnym. -->
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{StaticResource AppBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrushMain}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <!-- Dotyczy MenuItem wewnątrz MenuFlyoutPresenter, gdy menu jest wyświetlone. -->
+    <Style Selector="MenuFlyoutPresenter MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource TextBrushMain}" />
+        <Setter Property="Background" Value="{StaticResource AppBackgroundBrush}" />
+        <Setter Property="Padding" Value="2,0" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Margin" Value="10" />
+    </Style>
+    <!-- Dotyczy Border#PART_LayoutRoot w szablonie MenuItem, gdy wskaźnik jest nad elementem lub element jest zaznaczony. -->
+   <Style Selector="MenuFlyoutPresenter MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="RenderTransform" Value="scale(1.1)" />
+    </Style>
+
+    <!-- Dotyczy Separator wewnątrz MenuFlyoutPresenter, gdy menu jest wyświetlone. -->
+    <Style Selector="MenuFlyoutPresenter Separator">
+        <Setter Property="Background" Value="{StaticResource AppBackgroundBrush}" />
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Margin" Value="2" />
+    </Style>
+    <Style Selector="MenuFlyoutPresenter">
+        <Setter Property="Background" Value="{StaticResource AppBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <!-- Dotyczy ContentPresenter w szablonie Button.primary; przejście działa przy zmianie tła. -->
+    <Style Selector="Button.primary /template/ ContentPresenter">
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <!-- Dotyczy ContentPresenter w szablonie Button.primary, gdy wskaźnik znajduje się nad przyciskiem. -->
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#933EB5" />
+    </Style>
+
+    <!-- Dotyczy ContentPresenter w szablonie Button.primary, gdy przycisk jest wciśnięty. -->
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="#63267A" />
+    </Style>
+
+    <!-- Dotyczy Button z klasą secondary w stanie domyślnym. -->
+    <Style Selector="Button.secondary">
+        <Setter Property="Background" Value="{StaticResource PanelBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextBrushMain}" />
+        <Setter Property="BorderBrush" Value="{StaticResource SubtleBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <!-- Dotyczy ContentPresenter w szablonie Button.secondary, gdy wskaźnik znajduje się nad przyciskiem. -->
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#211D30" />
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    </Style>
+</Styles>
